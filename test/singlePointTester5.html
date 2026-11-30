@@ -462,7 +462,7 @@
       var size = document.getElementById("tbSize").value;
       var keepUnitRatio = document.getElementById("cbKeepUnitRatio").checked;
       var showLabels = document.getElementById("cbLabels").checked;
-      var drawAsIcon = document.getElementById("cbDrawAsIcon").checked;
+      //var drawAsIcon = document.getElementById("cbDrawAsIcon").checked;
       var scaleMainIcon = document.getElementById("cbScaleMainIcon").checked;
       var drawOutline = document.getElementById("cbDrawOutline").checked;
 
@@ -1743,8 +1743,8 @@
 			  <!-- JavaScript dynamically generates text boxes here depending on SIDC capability -->
 			</div>
 
-			<label><input id="cbKeepUnitRatio" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Keep unit ratio</label><br />
-          <label><input id="cbDrawAsIcon" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw as icon</label><br />
+			<label title="Checked: Size symbol relative to other affiliation and frame shapes.&#13;&#10;Unchecked: Symbol scales to the defined pixel size."><input id="cbKeepUnitRatio" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Keep unit ratio</label><br />
+          <!-- 1<label><input id="cbDrawAsIcon" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw as icon</label><br /> -->
           <label><input id="cbScaleMainIcon" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Scale internal symbol</label><br />
           <label><input id="cbAlternateIndicator" type="checkbox" onchange="updateAlternateModeSettings();" /> Alternate Rendering for Operational Condition</label><br />
           <label><input id="cbDrawOutline" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw outline around symbol</label>
