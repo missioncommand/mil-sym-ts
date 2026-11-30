@@ -846,7 +846,20 @@
     img.src = url;
   }
 
-  
+    function updateAlternateModeSettings()
+    {
+        if(document.getElementById("cbAlternateIndicator").checked)
+        {
+          C5Ren.RendererSettings.getInstance().setOperationalConditionModifierType(C5Ren.RendererSettings.OperationalConditionModifierType_SLASH);
+          C5Ren.RendererSettings.getInstance().setSeaMineRenderMethod(C5Ren.RendererSettings.SeaMineRenderMethod_ALT);
+        }
+        else
+        {
+          C5Ren.RendererSettings.getInstance().setOperationalConditionModifierType(C5Ren.RendererSettings.OperationalConditionModifierType_BAR);
+          C5Ren.RendererSettings.getInstance().setSeaMineRenderMethod(C5Ren.RendererSettings.SeaMineRenderMethod_MDEAL);
+        }
+        refreshCurrentSymbolPreview();
+    }
 
     function updateSMLists() {
       var updated = false;
@@ -1706,17 +1719,18 @@
         </div>
 
         <div style="margin-top: 8px;">
-          <label><input id="cbLabels" type="checkbox"  onchange="toggleModifiersPanel(this);" /> Include labels / modifiers</label><br />
+          <label><input id="cbLabels" type="checkbox"  onchange="toggleModifiersPanel(this);" /> Include labels / amplifiers</label><br />
           
           <!-- Collapsible Manual Modifier Form -->
 			<div id="manualModifiersPanel" class="modifiers-group" style="display: none;">
-			  <h4>Customize Modifiers:</h4>
+			  <h4>Customize Amplifiers:</h4>
 			  <!-- JavaScript dynamically generates text boxes here depending on SIDC capability -->
 			</div>
 
 			<label><input id="cbKeepUnitRatio" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Keep unit ratio</label><br />
           <label><input id="cbDrawAsIcon" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw as icon</label><br />
           <label><input id="cbScaleMainIcon" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Scale internal symbol</label><br />
+          <label><input id="cbAlternateIndicator" type="checkbox" onchange="updateAlternateModeSettings();" /> Alternate Rendering for Operational Condition</label><br />
           <label><input id="cbDrawOutline" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw outline around symbol</label>
         </div>
 
