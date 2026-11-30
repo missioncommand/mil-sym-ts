@@ -281,7 +281,7 @@
 	  if (!container) return;
 
 	  // Clear existing dynamic form
-	  container.innerHTML = "<h4>Customize Modifiers:</h4>";
+	  container.innerHTML = "<h4>Customize Amplifiers:</h4>";
 
 	  try {
 		var msInfo = C5Ren.MSLookup.getInstance().getMSLInfo(symbolID);
@@ -422,8 +422,7 @@
 		attributes.set(C5Ren.MilStdAttributes.KeepUnitRatio, String(keepUnitRatio));
 
 		C5Ren.RendererSettings.getInstance().setScaleMainIcon(scaleMainIcon);
-		C5Ren.RendererSettings.getInstance().setSPModifierPlacement(1);
-		attributes.set(C5Ren.MilStdAttributes.ModifierPlacement, C5Ren.RendererSettings.ModifierPlacement_FLEXIBLE);
+		//attributes.set(C5Ren.MilStdAttributes.ModifierPlacement, C5Ren.RendererSettings.ModifierPlacement_FLEXIBLE);
 
 		// Render icon just to get SVG/SVG data URI
 		var si = C5Ren.MilStdIconRenderer.getInstance().RenderSVG(symbolID, modifiers, attributes);
@@ -478,8 +477,8 @@
       attributes.set(C5Ren.MilStdAttributes.KeepUnitRatio,String(keepUnitRatio));
 
       C5Ren.RendererSettings.getInstance().setScaleMainIcon(scaleMainIcon);
-      C5Ren.RendererSettings.getInstance().setSPModifierPlacement(1);
-      attributes.set(C5Ren.MilStdAttributes.ModifierPlacement,C5Ren.RendererSettings.ModifierPlacement_FLEXIBLE);
+      //C5Ren.RendererSettings.getInstance().setSPModifierPlacement(1);
+      //attributes.set(C5Ren.MilStdAttributes.ModifierPlacement,C5Ren.RendererSettings.ModifierPlacement_FLEXIBLE);
 
       var si = C5Ren.MilStdIconRenderer.getInstance().RenderSVG(symbolID,modifiers,attributes);
       var center = si.getSymbolCenterPoint();
@@ -846,6 +845,17 @@
     img.src = url;
   }
 
+    function updateModifierPlacement()
+    {
+        var type = document.getElementById("lbAmplifierPlacement").value.toLowerCase();
+        if(type=="flexible")
+          C5Ren.RendererSettings.getInstance().setSPModifierPlacement(C5Ren.RendererSettings.ModifierPlacement_FLEXIBLE);          
+        else
+          C5Ren.RendererSettings.getInstance().setSPModifierPlacement(C5Ren.RendererSettings.ModifierPlacement_STRICT);
+
+        refreshCurrentSymbolPreview();
+
+    }
     function updateAlternateModeSettings()
     {
         if(document.getElementById("cbAlternateIndicator").checked)
@@ -1462,6 +1472,7 @@
       Modifiers = C5Ren.Modifiers;
       var RendererSettings = C5Ren.RendererSettings.getInstance();
       RendererSettings.setScaleMainIcon(true);
+      RendererSettings.setSPModifierPlacement(1);
 
       var lbStatus = document.getElementById("lbStatus");
       var lbAffiliation = document.getElementById("lbAffiliation");
@@ -1719,6 +1730,11 @@
         </div>
 
         <div style="margin-top: 8px;">
+          <label for="color">Amplifier Placement Style:</label> 
+        <select id="lbAmplifierPlacement" style="width: 100px;" onchange="updateModifierPlacement();">
+          <option title="Leaves gaps between amplifiers to match MilStd placement">Strict</option>
+          <option title="Moves amplifiers to the vertical center eliminating gaps" selected>Flexible</option>
+        </select><br>
           <label><input id="cbLabels" type="checkbox"  onchange="toggleModifiersPanel(this);" /> Include labels / amplifiers</label><br />
           
           <!-- Collapsible Manual Modifier Form -->
