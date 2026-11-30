@@ -905,7 +905,13 @@
 	function buildSymbolTree(version)
 	{
 		buildSymbolTreeData(version);
-		renderSymbolTree();
+
+    // Read any existing filter text from the search input
+    var searchInput = document.getElementById("symbolSearch");
+    var currentFilter = searchInput ? searchInput.value : "";
+
+		// Render the new version's tree with the existing search filter applied
+    renderSymbolTree(currentFilter);
 	}
 
 	function buildSymbolTreeData(version) {
@@ -1022,7 +1028,10 @@
         return; // skip this symbol set entirely
       }
 
-      html += "<details style='margin-left:4px;' open>";
+      // Check if user is searching (open if searching, collapsed on default load)
+      var isOpen = q.length > 0 ? " open" : "";
+
+      html += "<details style='margin-left:4px;'" + isOpen + ">";
       html += "<summary style='cursor:pointer;'>" + setEntry.name + " (SS " + setEntry.ssKey + ")</summary>";
       html += "<ul style='list-style:none; padding-left:12px; margin:4px 0;'>";
 
@@ -1563,17 +1572,17 @@
             <option>0-Unknown</option>
             <option>1-Dummy</option>
             <option>2-HQ</option>
-            <option>3-D/HQ</option>
-            <option>4-TF</option>
-            <option>5-D/TF</option>
-            <option>6-TF/HQ</option>
-            <option>7-D/TF/HQ</option>
-            <option>8-UM</option>
-            <option>9-UM-A</option>
-            <option>A-UM-RP</option>
-            <option>B-UM/D</option>
-            <option>C-UM-A/D</option>
-            <option>D-UM-RP/D</option>
+            <option title="Dummy / HQ">3-D/HQ</option>
+            <option title="Task Force">4-TF</option>
+            <option title="Dummy / Task Force">5-D/TF</option>
+            <option title="Task Force / HQ">6-TF/HQ</option>
+            <option title="Dummy / Task Force / HQ">7-D/TF/HQ</option>
+            <option title="Unmanned Marker">8-UM</option>
+            <option title="Unmanned Marker - Autonomous">9-UM-A</option>
+            <option title="Unmanned Marker - Remotely Piloted">A-UM-RP</option>
+            <option title="Unmanned Marker / Dummy">B-UM/D</option>
+            <option title="Unmanned Marker - Autonomous / Dummy">C-UM-A/D</option>
+            <option title="Unmanned Marker - Remotely Piloted / Dummy">D-UM-RP/D</option>
           </select>
         </div>
         <div class="form-col">
