@@ -857,38 +857,40 @@
         var cm1 = document.getElementById("lbS1").value;
         var cm2 = document.getElementById("lbS2").value;
 
+        // --- S1 MODIFIERS ---
         var myList = document.getElementById("lbS1Mod");
         var s1OldName = myList.name;
-        var s1NewName = version + "-S1-" + cm1 + "-" + ss;
-        if(s1OldName != s1NewName) {
-          if(cm1 > 0)
-            ss = 0;
 
-          var list = C5Ren.SectorModUtils.getInstance().getSectorModList(version,ss,1);
+        // Use a separate local variable so we don't corrupt "ss"
+        var targetSS1 = (cm1 > 0) ? 0 : ss;
+        var s1NewName = version + "-S1-" + cm1 + "-" + targetSS1;
+
+        if(s1OldName != s1NewName) {
+          var list = C5Ren.SectorModUtils.getInstance().getSectorModList(version, targetSS1, 1);
 
           myList.options.length = 0;
           list.forEach((item, index) => {
-            myList.options.add(new Option(item[0] + " - " + item[1],item[0]));
+            myList.options.add(new Option(item[0] + " - " + item[1], item[0]));
           });
           myList.name = s1NewName;
           myList.selectedIndex = 0;
           updated = true;
         }
 
+        // --- S2 MODIFIERS ---
         myList = document.getElementById("lbS2Mod");
         var s2OldName = myList.name;
-        var s2NewName = version + "-S2-" + cm2 + "-" + ss;
-        if(s2OldName != s2NewName) {
-          if(cm2 > 0)
-            ss = 0;
-          else
-            ss = C5Ren.SymbolID.getSymbolSet(symbolID);
 
-          var list2 = C5Ren.SectorModUtils.getInstance().getSectorModList(version,ss,2);
+        // Use a separate local variable here as well
+        var targetSS2 = (cm2 > 0) ? 0 : ss;
+        var s2NewName = version + "-S2-" + cm2 + "-" + targetSS2;
+
+        if(s2OldName != s2NewName) {
+          var list2 = C5Ren.SectorModUtils.getInstance().getSectorModList(version, targetSS2, 2);
 
           myList.options.length = 0;
           list2.forEach((item, index) => {
-            myList.options.add(new Option(item[0] + " - " + item[1],item[0]));
+            myList.options.add(new Option(item[0] + " - " + item[1], item[0]));
           });
 
           myList.name = s2NewName;
