@@ -1321,7 +1321,7 @@ export class clsUtility {
                     arrowHeadShape.setStroke(stroke);
                 }
             } else {
-                if (tg.get_LineType() === TacticalLines.DIRATKGND || tg.get_LineType() === TacticalLines.DIRATKSPT || tg.get_LineType() == TacticalLines.EXPLOIT || lineType == TacticalLines.INFILTRATION) {
+                if (tg.get_LineType() === TacticalLines.DIRATKGND || tg.get_LineType() === TacticalLines.DIRATKSPT || tg.get_LineType() == TacticalLines.EXPLOIT) {
                     // Make arrowhead shape solid even if tg.get_LineStyle() isn't
                     let arrowHeadShape: Shape2 = shapes[1];
                     arrowHeadShape.set_Style(0);
