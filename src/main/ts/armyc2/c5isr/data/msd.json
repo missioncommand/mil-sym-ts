@@ -6211,6 +6211,30 @@
       {
         "ss": "",
         "e": "",
+        "et": "",
+        "est": "Occupied Assembly Area with Offset Unit",
+        "code": "150301",
+        "versions": "10",
+        "geometry": "Area",
+        "drawRules": "Area1",
+        "modifiers": "T",
+        "aux1": ""
+      },
+      {
+        "ss": "",
+        "e": "",
+        "et": "",
+        "est": "Occupied Assembly Area with Offset Units",
+        "code": "150302",
+        "versions": "10",
+        "geometry": "Area",
+        "drawRules": "Area1",
+        "modifiers": "T",
+        "aux1": ""
+      },
+      {
+        "ss": "",
+        "e": "",
         "et": "Action Area",
         "est": "",
         "code": "150500",
