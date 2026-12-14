@@ -4,6 +4,9 @@ import { C2DLookup } from "./src/main/ts/armyc2/c5isr/renderer/utilities/C2DLook
 import { MSLookup } from "./src/main/ts/armyc2/c5isr/renderer/utilities/MSLookup";
 import { SVGLookup } from "./src/main/ts/armyc2/c5isr/renderer/utilities/SVGLookup";
 
+export { GlobalCoordinates } from "./src/main/ts/org/gavaghan/geodesy/GlobalCoordinates"
+export { GeodesyHelper } from "./src/main/ts/armyc2/c5isr/renderer/utilities/GeodesyHelper"
+
 export { Point } from "./src/main/ts/armyc2/c5isr/graphics2d/Point";
 export { Point2D } from "./src/main/ts/armyc2/c5isr/graphics2d/Point2D";
 export { Rectangle2D } from "./src/main/ts/armyc2/c5isr/graphics2d/Rectangle2D";
