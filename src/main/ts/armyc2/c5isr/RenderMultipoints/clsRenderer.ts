@@ -1661,12 +1661,13 @@ export class clsRenderer {
                     let tg: TGLight = clsRenderer.createTGLightFromMilStdSymbol(mss, converter);
                     let shapeInfos: Array<ShapeInfo> = new Array();
                     let modifierShapeInfos: Array<ShapeInfo> = new Array();
-                    if (clsRenderer.intersectsClipArea(tg, converter, clipArea)) {
+                    if (clsRenderer.intersectsClipArea(tg, converter, clipArea)) 
                         clsRenderer.render_GE(tg, shapeInfos, modifierShapeInfos, converter, clipArea);
-                    }
+                    else
+                        tg.set_WasClipped(true);
                     mss.setSymbolShapes(shapeInfos);
                     mss.setModifierShapes(modifierShapeInfos);
-                    mss.set_WasClipped(tg.get_WasClipped());
+                    mss.setWasClipped(tg.get_WasClipped());
                 } catch (exc) {
                     if (exc instanceof Error) {
                         ErrorLogger.LogException("clsRenderer", "renderWithPolylines",
@@ -1688,11 +1689,13 @@ export class clsRenderer {
                     let tg: TGLight = clsRenderer.createTGLightFromMilStdSymbol(mss, converter);
                     let shapeInfos: Array<ShapeInfo> = new Array();
                     let modifierShapeInfos: Array<ShapeInfo> = new Array();
-                    if (clsRenderer.intersectsClipArea(tg, converter, clipArea)) {
+                    if (clsRenderer.intersectsClipArea(tg, converter, clipArea)) 
                         clsRenderer.render_GE(tg, shapeInfos, modifierShapeInfos, converter, clipArea, g2d);
-                    }
+                    else
+                        tg.set_WasClipped(true);
                     mss.setSymbolShapes(shapeInfos);
                     mss.setModifierShapes(modifierShapeInfos);
+                    mss.setWasClipped(tg.get_WasClipped());
                 } catch (exc) {
                     if (exc instanceof Error) {
                         ErrorLogger.LogException("clsRenderer", "renderWithPolylines",
